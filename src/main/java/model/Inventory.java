@@ -20,4 +20,12 @@ public class Inventory {
     public Map<String, Warehouse> getWarehouses() {
         return warehouses;
     }
+
+    public void addProduct(Product product) {
+        productCatalogue.put(product.getSku(), product);
+    }
+
+    public void addWarehouse(Warehouse warehouse) {
+        warehouses.put(warehouse.getId(), warehouse);
+    }
 }
