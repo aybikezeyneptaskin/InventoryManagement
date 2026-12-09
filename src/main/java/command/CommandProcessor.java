@@ -60,7 +60,7 @@ public class CommandProcessor {
             switch (args[0]) {
 
                 case "help":
-                    catalogService.help();
+                    catalogService.printHelp();
                     break;
 
                 case "warehouse":

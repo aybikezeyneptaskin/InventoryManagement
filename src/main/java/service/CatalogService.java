@@ -40,7 +40,7 @@ public class CatalogService {
     }
 
     // print list of supported commands and their syntax
-    public void help() {
+    public void printHelp() {
         System.out.println("Supported commands:");
         System.out.println("help");
         System.out.println("warehouse <warehouse_id> <name>");

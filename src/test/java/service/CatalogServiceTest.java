@@ -263,22 +263,22 @@ class CatalogServiceTest {
 
     @Test
     void tc22_printAllSupportedCommandsAndSyntax() {
-        catalogService.help();
+        catalogService.printHelp();
 
-        assertHelpOutput();
+        assertPrintHelpOutput();
         assertTrue(inventory.getProductCatalogue().isEmpty());
         assertTrue(inventory.getWarehouses().isEmpty());
     }
 
     @Test
-    void tc23_helpDoesNotModifyInventory() {
+    void tc23_printHelpDoesNotModifyInventory() {
         seedProduct("P01", "Milk", "Dairy");
         Warehouse warehouse = seedWarehouse("W01", "Madrid");
         seedStock(warehouse);
 
-        catalogService.help();
+        catalogService.printHelp();
 
-        assertHelpOutput();
+        assertPrintHelpOutput();
         assertEquals(1, inventory.getProductCatalogue().size());
         assertProduct("P01", "Milk", "Dairy");
         assertEquals(1, inventory.getWarehouses().size());
@@ -398,7 +398,7 @@ class CatalogServiceTest {
                 "Expected reserved ID error on stdout, observed: " + observedOutput());
     }
 
-    private void assertHelpOutput() {
+    private void assertPrintHelpOutput() {
         List<String> expected = List.of(
                 "help",
                 "warehouse <warehouse_id> <name>",
