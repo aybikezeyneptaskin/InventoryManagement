@@ -20,7 +20,7 @@ public class CatalogService {
             return;
         }
         // ALL is a reserved word and cannot be used as a warehouse ID. if ID is ALL print error and dont create a warehouse
-        else if(warehouseId.equals("ALL")) {
+        else if(warehouseId.equalsIgnoreCase("ALL")) {
             System.out.println("Warehouse ID cannot be ALL. Warehouse creation ignored.");
             return;
         }

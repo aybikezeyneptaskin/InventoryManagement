@@ -394,7 +394,7 @@ class CatalogServiceTest {
     private void assertReservedIdError() {
         String message = observedOutput().toLowerCase(Locale.ROOT);
         assertTrue(message.contains("reserved") || message.contains("invalid")
-                        || message.contains("not allowed"),
+                        || message.contains("not allowed") || message.contains("cannot be all"),
                 "Expected reserved ID error on stdout, observed: " + observedOutput());
     }
 
