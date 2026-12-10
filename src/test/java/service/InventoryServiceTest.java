@@ -343,4 +343,63 @@ class InventoryServiceTest {
         assertEquals(n(35), total(sourceBatches, SKU));
         assertEquals(n(47), total(destinationBatches, SKU));
     }
+
+    // Iteration 2: additional branch-coverage test cases.
+
+    @Test @DisplayName("IS-TC31 - Reject null SKU without changing inventory")
+    void isTc31() {
+        sourceBatches.add(batch(LocalDate.of(2027, 1, 10), 10));
+
+        service.stockOut(SOURCE, null, n(5));
+
+        assertEquals(1, sourceBatches.size());
+        assertEquals(n(10), quantityAt(sourceBatches, LocalDate.of(2027, 1, 10)));
+    }
+
+    @Test @DisplayName("IS-TC32 - Reject null warehouse ID without changing inventory")
+    void isTc32() {
+        sourceBatches.add(batch(LocalDate.of(2027, 1, 10), 10));
+
+        service.stockOut(null, SKU, n(5));
+
+        assertEquals(1, sourceBatches.size());
+        assertEquals(n(10), quantityAt(sourceBatches, LocalDate.of(2027, 1, 10)));
+    }
+
+    @Test @DisplayName("IS-TC33 - Reject null quantity without changing inventory")
+    void isTc33() {
+        sourceBatches.add(batch(LocalDate.of(2027, 1, 10), 10));
+
+        service.stockOut(SOURCE, SKU, null);
+
+        assertEquals(1, sourceBatches.size());
+        assertEquals(n(10), quantityAt(sourceBatches, LocalDate.of(2027, 1, 10)));
+    }
+
+    @Test @DisplayName("IS-TC34 - Skip other SKU during source batch lookup")
+    void isTc34() {
+        LocalDate p02Expiration = LocalDate.of(2027, 1, 10);
+        LocalDate p01Expiration = LocalDate.of(2027, 2, 15);
+        // Insertion order matters: the first batch fails the SKU predicate.
+        sourceBatches.add(batch(OTHER_SKU, p02Expiration, 20));
+        sourceBatches.add(batch(SKU, p01Expiration, 10));
+
+        service.stockOut(SOURCE, SKU, n(5));
+
+        assertEquals(2, sourceBatches.size());
+        assertEquals(n(20), quantityAt(sourceBatches, OTHER_SKU, p02Expiration));
+        assertEquals(n(5), quantityAt(sourceBatches, SKU, p01Expiration));
+    }
+
+    @Test @DisplayName("IS-TC35 - Do not consolidate different SKUs with matching expiration")
+    void isTc35() {
+        LocalDate expiration = LocalDate.of(2027, 1, 10);
+        sourceBatches.add(batch(OTHER_SKU, expiration, 20));
+
+        service.stockIn(SOURCE, SKU, n(10), expiration);
+
+        assertEquals(2, sourceBatches.size());
+        assertEquals(n(20), quantityAt(sourceBatches, OTHER_SKU, expiration));
+        assertEquals(n(10), quantityAt(sourceBatches, SKU, expiration));
+    }
 }
