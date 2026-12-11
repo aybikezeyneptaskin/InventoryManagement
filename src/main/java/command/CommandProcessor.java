@@ -15,7 +15,10 @@ public class CommandProcessor {
     private final InventoryService inventoryService;
     private final ReportService reportService;
 
-    public CommandProcessor(CatalogService catalogService, InventoryService inventoryService, ReportService reportService) {
+    public CommandProcessor(
+            CatalogService catalogService,
+            InventoryService inventoryService,
+            ReportService reportService) {
 
         this.catalogService = catalogService;
         this.inventoryService = inventoryService;
@@ -36,116 +39,122 @@ public class CommandProcessor {
 
         String[] args = line.split(" ");
 
-        int expectedLength = switch (args[0]) {
-            case "help" -> 1;
-            case "warehouse" -> 3;
-            case "item" -> 4;
-            case "stockin" -> 5;
-            case "stockout" -> 4;
-            case "transfer" -> 5;
-            case "stock" -> 3;
-            case "lowstock" -> 3;
-            case "expired" -> 3;
-            case "report" -> 2;
-            default -> throw new IllegalArgumentException(
-                    "Unknown command");
-        };
-
-        if (args.length != expectedLength) {
-            throw new IllegalArgumentException(
-                    "Invalid number of arguments");
-        }
-
         try {
             switch (args[0]) {
 
-                case "help":
+                case "help" -> {
+                    validateArgumentCount(args, 1);
                     catalogService.printHelp();
-                    break;
+                }
 
-                case "warehouse":
+                case "warehouse" -> {
+                    validateArgumentCount(args, 3);
                     catalogService.createWarehouse(
                             args[1],
                             args[2]
                     );
-                    break;
+                }
 
-                case "item":
+                case "item" -> {
+                    validateArgumentCount(args, 4);
                     catalogService.registerProduct(
                             args[1],
                             args[2],
                             args[3]
                     );
-                    break;
+                }
 
-                case "stockin":
-                    if (!args[4].matches("[0-9]{8}")) {
-                        throw new IllegalArgumentException(
-                                "Invalid date format");
-                    }
-
+                case "stockin" -> {
+                    validateArgumentCount(args, 5);
+                    validateDateFormat(args[4]);
                     inventoryService.stockIn(
                             args[1],
                             args[2],
                             new BigInteger(args[3]),
-                            LocalDate.parse(
-                                    args[4],
-                                    DateTimeFormatter.BASIC_ISO_DATE)
+                            parseDate(args[4])
                     );
-                    break;
+                }
 
-                case "stockout":
+                case "stockout" -> {
+                    validateArgumentCount(args, 4);
                     inventoryService.stockOut(
                             args[1],
                             args[2],
                             new BigInteger(args[3])
                     );
-                    break;
+                }
 
-                case "transfer":
+                case "transfer" -> {
+                    validateArgumentCount(args, 5);
                     inventoryService.transfer(
                             args[1],
                             args[2],
                             args[3],
                             new BigInteger(args[4])
                     );
-                    break;
+                }
 
-                case "stock":
+                case "stock" -> {
+                    validateArgumentCount(args, 3);
                     reportService.stock(
                             args[1],
                             args[2]
                     );
-                    break;
+                }
 
-                case "lowstock":
+                case "lowstock" -> {
+                    validateArgumentCount(args, 3);
                     reportService.lowStock(
                             args[1],
                             new BigInteger(args[2])
                     );
-                    break;
+                }
 
-                case "expired":
-                    if (!args[2].matches("[0-9]{8}")) {
-                        throw new IllegalArgumentException(
-                                "Invalid date format");
-                    }
-
+                case "expired" -> {
+                    validateArgumentCount(args, 3);
+                    validateDateFormat(args[2]);
                     reportService.expired(
                             args[1],
-                            LocalDate.parse(
-                                    args[2],
-                                    DateTimeFormatter.BASIC_ISO_DATE)
+                            parseDate(args[2])
                     );
-                    break;
+                }
 
-                case "report":
+                case "report" -> {
+                    validateArgumentCount(args, 2);
                     reportService.report(args[1]);
-                    break;
+                }
+
+                default -> throw new IllegalArgumentException(
+                        "Unknown command");
             }
 
         } catch (DateTimeParseException e) {
             throw new IllegalArgumentException("Invalid date");
         }
     }
+
+    private void validateArgumentCount(
+            String[] args, int expectedLength) {
+        if (args.length != expectedLength) {
+            throw new IllegalArgumentException(
+                    "Invalid number of arguments");
+        }
+    }
+
+    private void validateDateFormat(String date) {
+
+        if (!date.matches("[0-9]{8}")) {
+            throw new IllegalArgumentException(
+                    "Invalid date format");
+        }
+    }
+
+    private LocalDate parseDate(String date) {
+        return LocalDate.parse(
+                date,
+                DateTimeFormatter.BASIC_ISO_DATE
+        );
+    }
+
 }
+
