@@ -1,8 +1,8 @@
-package service;
+package es.upm.inventorymanagement.service;
 
-import model.Inventory;
-import model.Product;
-import model.Warehouse;
+import es.upm.inventorymanagement.model.Inventory;
+import es.upm.inventorymanagement.model.Product;
+import es.upm.inventorymanagement.model.Warehouse;
 
 public class CatalogService {
 
@@ -30,7 +30,7 @@ public class CatalogService {
 
     // register a product in the shared catalogue with no stock
     public void registerProduct(String sku, String productName, String category) {
-        // if sku already exists print error and command is ignored
+        // if sku already exists print error and es.upm.inventorymanagement.command is ignored
         if(inventory.getProductCatalogue().containsKey(sku)) {
             System.out.println("Product with sku " + sku + " already exists. Product registration ignored.");
             return;

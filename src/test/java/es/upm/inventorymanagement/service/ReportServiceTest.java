@@ -1,9 +1,9 @@
-package service;
+package es.upm.inventorymanagement.service;
 
-import model.Batch;
-import model.Inventory;
-import model.Product;
-import model.Warehouse;
+import es.upm.inventorymanagement.model.Batch;
+import es.upm.inventorymanagement.model.Inventory;
+import es.upm.inventorymanagement.model.Product;
+import es.upm.inventorymanagement.model.Warehouse;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -373,7 +373,7 @@ class ReportServiceTest {
     }
 
     // Test-only fixture and assertion helpers.
-    // Set up the state directly, without calling the service under test.
+    // Set up the state directly, without calling the es.upm.inventorymanagement.service under test.
 
     private static BigInteger n(long value) {
         return BigInteger.valueOf(value);

@@ -1,3 +1,4 @@
+import es.upm.inventorymanagement.Main;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -133,7 +134,7 @@ class MainTest {
         command.add(Path.of(System.getProperty("java.home"), "bin", executable).toString());
 
         // The JVM launched by ProcessBuilder does not inherit the parent's JaCoCo agent.
-        // Forward the Maven/Surefire agent so Main's branches reach the same exec file.
+        // Forward the Maven/Surefire agent so es.upm.inventorymanagement.Main's branches reach the same exec file.
         // Use the normal JaCoCo file output and append=true in the Maven configuration.
         for (String arg : ManagementFactory.getRuntimeMXBean().getInputArguments()) {
             if (arg.startsWith("-javaagent:") && arg.toLowerCase(Locale.ROOT).contains("jacoco")) {

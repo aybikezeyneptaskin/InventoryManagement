@@ -1,8 +1,8 @@
-package command;
+package es.upm.inventorymanagement.command;
 
-import service.CatalogService;
-import service.InventoryService;
-import service.ReportService;
+import es.upm.inventorymanagement.service.CatalogService;
+import es.upm.inventorymanagement.service.InventoryService;
+import es.upm.inventorymanagement.service.ReportService;
 
 import java.math.BigInteger;
 import java.time.LocalDate;
@@ -34,7 +34,7 @@ public class CommandProcessor {
 
         if (!line.matches("(?U)\\S+( \\S+)*")) {
             throw new IllegalArgumentException(
-                    "Invalid command spacing");
+                    "Invalid es.upm.inventorymanagement.command spacing");
         }
 
         String[] args = line.split(" ");
@@ -125,7 +125,7 @@ public class CommandProcessor {
                 }
 
                 default -> throw new IllegalArgumentException(
-                        "Unknown command");
+                        "Unknown es.upm.inventorymanagement.command");
             }
 
         } catch (DateTimeParseException e) {

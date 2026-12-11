@@ -1,4 +1,4 @@
-package model;
+package es.upm.inventorymanagement.model;
 
 import java.util.HashMap;
 import java.util.Map;

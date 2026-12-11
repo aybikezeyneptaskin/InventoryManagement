@@ -1,9 +1,9 @@
-package command;
+package es.upm.inventorymanagement.command;
 
-import model.Inventory;
-import service.CatalogService;
-import service.InventoryService;
-import service.ReportService;
+import es.upm.inventorymanagement.model.Inventory;
+import es.upm.inventorymanagement.service.CatalogService;
+import es.upm.inventorymanagement.service.InventoryService;
+import es.upm.inventorymanagement.service.ReportService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -196,14 +196,14 @@ class CommandProcessorTest {
     private void accepted(String line, Object... expectedCall) {
         calls.clear();
         processor.execute(line);
-        assertEquals(List.of(List.of(expectedCall)), calls, "Exactly one service call with the original/parsed arguments: " + line);
+        assertEquals(List.of(List.of(expectedCall)), calls, "Exactly one es.upm.inventorymanagement.service call with the original/parsed arguments: " + line);
     }
 
     private void rejected(String line) {
         calls.clear();
         assertAll(
                 () -> assertThrows(IllegalArgumentException.class, () -> processor.execute(line), line),
-                () -> assertTrue(calls.isEmpty(), "Invalid input must not reach a service: " + line));
+                () -> assertTrue(calls.isEmpty(), "Invalid input must not reach a es.upm.inventorymanagement.service: " + line));
     }
 
     // Test doubles, not additional production classes or dependencies.

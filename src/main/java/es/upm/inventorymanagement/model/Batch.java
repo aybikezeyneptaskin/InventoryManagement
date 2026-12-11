@@ -1,4 +1,4 @@
-package model;
+package es.upm.inventorymanagement.model;
 
 import java.math.BigInteger;
 import java.time.LocalDate;

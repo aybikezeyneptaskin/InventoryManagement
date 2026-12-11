@@ -1,4 +1,4 @@
-package model;
+package es.upm.inventorymanagement.model;
 
 import java.util.ArrayList;
 import java.util.List;

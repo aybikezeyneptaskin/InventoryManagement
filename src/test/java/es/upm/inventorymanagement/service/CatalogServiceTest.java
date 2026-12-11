@@ -1,9 +1,9 @@
-package service;
+package es.upm.inventorymanagement.service;
 
-import model.Batch;
-import model.Inventory;
-import model.Product;
-import model.Warehouse;
+import es.upm.inventorymanagement.model.Batch;
+import es.upm.inventorymanagement.model.Inventory;
+import es.upm.inventorymanagement.model.Product;
+import es.upm.inventorymanagement.model.Warehouse;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -259,7 +259,7 @@ class CatalogServiceTest {
         assertDuplicateError();
     }
 
-    // Help command
+    // Help es.upm.inventorymanagement.command
 
     @Test
     void tc22_printAllSupportedCommandsAndSyntax() {
@@ -319,7 +319,7 @@ class CatalogServiceTest {
     }
 
     // Test-only fixture and assertion helpers.
-    // Set up the state directly, without calling the service under test.
+    // Set up the state directly, without calling the es.upm.inventorymanagement.service under test.
 
     private void assertReservedVariant(String id) {
         // Each variation starts with an independent, empty inventory.

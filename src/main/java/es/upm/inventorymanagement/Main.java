@@ -1,9 +1,10 @@
+package es.upm.inventorymanagement;
 
-import model.Inventory;
-import service.CatalogService;
-import service.InventoryService;
-import service.ReportService;
-import command.CommandProcessor;
+import es.upm.inventorymanagement.model.Inventory;
+import es.upm.inventorymanagement.service.CatalogService;
+import es.upm.inventorymanagement.service.InventoryService;
+import es.upm.inventorymanagement.service.ReportService;
+import es.upm.inventorymanagement.command.CommandProcessor;
 
 import java.io.BufferedReader;
 import java.io.IOException;

@@ -1,4 +1,4 @@
-package model;
+package es.upm.inventorymanagement.model;
 
 public class Product {
 

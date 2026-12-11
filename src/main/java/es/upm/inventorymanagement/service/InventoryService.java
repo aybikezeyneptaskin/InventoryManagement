@@ -1,7 +1,7 @@
-package service;
+package es.upm.inventorymanagement.service;
 
-import model.Batch;
-import model.Inventory;
+import es.upm.inventorymanagement.model.Batch;
+import es.upm.inventorymanagement.model.Inventory;
 
 import java.math.BigInteger;
 import java.time.LocalDate;
